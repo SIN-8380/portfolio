@@ -1,0 +1,14 @@
+{
+  "name": "law-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --open /Index.html",
+    "build": "node tools/build.mjs",
+    "preview": "vite preview --host 127.0.0.1 --open /Index.html"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

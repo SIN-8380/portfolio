@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L A W — Developer Portfolio</title>
+    <link rel="preload" as="image" href="images/websitelogo.webp">
+<script>
+    // Apply the existing saved theme before the intro is painted.
+    (() => {
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('theme'); } catch (_) {}
+        document.documentElement.classList.toggle('dark', savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    })();
+</script>
+<link rel="stylesheet" href="css/intro.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description"
+        content="L A W is a student developer portfolio featuring web applications, software projects, creative tools, and ongoing development work.">
+    
+    <meta name="author" content="L A W">
+    
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="L A W — Developer Portfolio">
+    <meta property="og:description"
+        content="A student developer portfolio featuring web applications, software projects, and ongoing development work.">
+    <meta property="og:image" content="images/profile.jpg">
+    
+    <!-- X / Twitter Sharing -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="L A W — Developer Portfolio">
+    <meta name="twitter:description"
+        content="A student developer portfolio featuring web applications, software projects, and ongoing development work.">
+    <meta name="twitter:image" content="images/profile.jpg">
+    
+    <!-- Theme -->
+    <meta name="theme-color" content="#111827">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/skills-network.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-gray-200 font-sans select-none">
+<div id="law-splash" aria-hidden="true">
+  <div id="law-splash-cover"></div>
+  <div id="law-intro-stage">
+    <div id="law-logo-box"><img id="law-splash-logo" src="images/websitelogo.webp" alt="" fetchpriority="high" decoding="async"></div>
+    <div id="law-splash-frame"><span><b>L</b><b>A</b><b>W</b></span></div>
+  </div>
+</div>
+<noscript><style>#law-splash{display:none!important}</style></noscript>
+<script src="js/intro.js"></script>
+
+
+    <div id="website-container" tabindex="0" aria-label="Portfolio content">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gray-200/50 via-transparent to-transparent dark:from-white/5">
+        </div>
+
+        <div
+            class="absolute top-1/4 -left-32 w-64 h-64 bg-white/10 dark:bg-white/5 rounded-full blur-3xl animate-morph">
+        </div>
+        <div class="absolute bottom-1/4 -right-32 w-80 h-80 bg-gray-300/10 dark:bg-white/5 rounded-full blur-3xl animate-morph"
+            style="animation-delay: -4s;"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="mb-8 opacity-0 animate-scale-in" style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+                <div class="relative inline-block">
+                    <div
+                        class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden mx-auto ring-2 ring-gray-300 dark:ring-white/20 shadow-xl">
+                        <img src="images/profile.webp" alt="L A W" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <h1 id="heroTitle" class="text-5xl md:text-7xl lg:text-8xl font-light tracking-[0.3em] md:tracking-[0.5em] mb-4 opacity-0 animate-fade-in-up"
+                style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+                <span id="heroWord" class="hero-word" aria-hidden="true">L A W</span><span class="sr-only">LAW</span>
+            </h1>
+
+            <p class="text-lg md:text-xl font-light text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-10 opacity-0 animate-fade-in-up"
+                style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+                Student Developer
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fade-in-up"
+                style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+                <a href="#portfolio"
+                    class="px-8 py-3 bg-gray-900 dark:bg-white text-white dark:text-black rounded-full font-medium text-sm tracking-wide transition-all duration-300 hover:opacity-80 hover:-translate-y-0.5">
+                    View My Work
+                </a>
+                <a href="#contact"
+                    class="px-8 py-3 border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300 rounded-full font-medium text-sm tracking-wide transition-all duration-300 hover:bg-gray-100 dark:hover:bg-white/10">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="py-16 md:py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="scroll-hidden">
+                <span class="text-gray-400 text-xs tracking-[0.3em] uppercase font-medium">About</span>
+                <h2 class="text-3xl md:text-4xl font-light mt-3 mb-6 text-gray-800 dark:text-gray-100">
+                    Learning <span class="font-medium">By Building</span>
+                </h2>
+                <div class="space-y-4 text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-2xl">
+                    <p>I’m a Computer Science student learning through hands-on projects and experimentation. I enjoy
+                        building websites,
+                        applications, and other software projects that help me understand how things work.</p>
+
+                    <p>I also take on small freelance and project-based development work, giving me opportunities to
+                        apply what I learn
+                        to real-world requirements and different types of projects.</p>
+
+                    <p>I try to keep my work simple, functional, and easy to understand. This portfolio is a collection
+                        of projects I’ve
+                        built while learning and developing my skills.</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 mt-8 max-w-md">
+                    <div>
+                        <div class="text-2xl font-light text-gray-800 dark:text-white counter" data-target="2">0</div>
+                        <div class="text-[0.6rem] text-gray-400 uppercase tracking-widest mt-1">Years Exp.</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-light text-gray-800 dark:text-white counter" data-target="50">0</div>
+                        <div class="text-[0.6rem] text-gray-400 uppercase tracking-widest mt-1">Projects</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-light text-gray-800 dark:text-white counter" data-target="26">0</div>
+                        <div class="text-[0.6rem] text-gray-400 uppercase tracking-widest mt-1">Clients</div>
+                    </div>
+                </div>
+
+                <!-- Interactive Skills & Knowledge Viewer -->
+                <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-800">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-400 text-[0.6rem] tracking-[0.2em] uppercase font-medium">Skills &
+                            Tools</span>
+                        <div id="snViewToggle" class="sn-view-toggle" hidden role="group" aria-label="Skill presentation"><button type="button" id="snNetworkView" aria-pressed="true">3D Network</button><button type="button" id="snListView" aria-pressed="false">List</button></div>
+                    </div>
+
+                    <!-- Interactive 3D skills network; the original list is retained for accessibility. -->
+                    <div id="skillNetwork" class="sn-panel" hidden>
+                        <canvas id="snCanvas" aria-label="3D skill network. Double-click or double-tap to toggle interaction. Enter or Space also toggles interaction. Escape exits. When active, drag to rotate, scroll or pinch to zoom, or select a skill." tabindex="0"></canvas>
+                        <button type="button" id="snHint" aria-pressed="false">Double-click or double-tap to interact</button>
+                        <span id="snStatus" class="sn-sr-only" role="status"></span>
+                    </div>
+                    <!-- Skill Buttons Row -->
+                    <div class="flex flex-wrap gap-3 mt-4" id="skillGrid">
+                        <!-- HTML5 -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="html">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-html5 text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">HTML</span>
+                        </button>
+
+                        <!-- CSS3 -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="css">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-css3 text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">CSS</span>
+                        </button>
+
+                        <!-- JavaScript -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="js">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-javascript text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">JavaScript</span>
+                        </button>
+
+                        <!-- React -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="react">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-react text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">React</span>
+                        </button>
+
+                        <!-- Node.js -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="node">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-nodejs text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">Node.js</span>
+                        </button>
+
+                        <!-- Python / AI -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="python">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-python text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">Python</span>
+                        </button>
+
+                        <!-- C# / Game Dev -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="csharp">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-code text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">C#</span>
+                        </button>
+
+                        <!-- MySQL -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="mysql">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-database text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">MySQL</span>
+                        </button>
+
+                        <!-- Figma / Design -->
+                        <button class="skill-btn flex flex-col items-center gap-1.5 cursor-pointer group"
+                            data-skill="figma">
+                            <div
+                                class="skill-box w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700/50 flex items-center justify-center transition-all">
+                                <i class="lni lni-figma text-sm text-gray-600 dark:text-gray-300"></i>
+                            </div>
+                            <span class="text-[0.6rem] text-gray-500 dark:text-gray-400">Figma</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Interactive Knowledge Drawer Container -->
+                    <div id="skillDetailsDrawer"
+                        class="hidden mt-4 p-4 rounded-xl bg-gray-100/80 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 transition-all duration-300 opacity-0 translate-y-2 relative">
+                        <button id="closeSkillDrawer"
+                            class="absolute top-3 right-3 text-gray-400 hover:text-black dark:hover:text-white transition-colors text-xs">
+                            <i class="lni lni-close"></i>
+                        </button>
+
+                        <div id="drawerContent">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div id="drawerIconBox"
+                                class="w-8 h-8 rounded-lg bg-black dark:bg-white text-white dark:text-black flex items-center justify-center text-sm font-bold">
+                                <i id="drawerIcon" class="lni lni-code"></i>
+                            </div>
+                            <div>
+                                <h4 id="drawerTitle" class="text-sm font-semibold text-gray-900 dark:text-white">Skill
+                                    Name</h4>
+                                <span id="drawerCategory"
+                                    class="text-[0.55rem] uppercase tracking-wider text-gray-400 font-medium">Category</span>
+                            </div>
+                        </div>
+
+                        <p id="drawerDesc" class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                            Skill description text goes here.
+                        </p>
+
+                        <div>
+                            <h5 class="text-[0.6rem] uppercase tracking-wider font-semibold text-gray-400 mb-1.5">Key
+                                Expertise & Knowledge</h5>
+                            <ul id="drawerFeatures"
+                                class="grid sm:grid-cols-2 gap-1.5 text-xs text-gray-700 dark:text-gray-200">
+                                <!-- Dynamic bullet items -->
+                            </ul>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-800">
+                    <span class="text-gray-400 text-[0.6rem] tracking-[0.2em] uppercase font-medium">Education</span>
+                    <div class="space-y-3 mt-4">
+                        <!-- College: EARIST Cavite -->
+                        <div class="flex items-center gap-4 py-2">
+                            <div
+                                class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <img loading="lazy" decoding="async" src="images/Earist.webp" alt="Paluan National High School"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-gray-800 dark:text-white truncate">Earist Cavite
+                                </h4>
+                                <p class="text-[0.65rem] text-gray-400 mt-0.5">Bachelor of Science in Computer Science
+                                </p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-xs font-medium text-gray-600 dark:text-gray-300">2027</span>
+                                <p class="text-[0.55rem] text-gray-400 uppercase tracking-wider mt-0.5">Expected</p>
+                            </div>
+                        </div>
+
+                        <!-- SHS: Paluan National High School (GAS) -->
+                        <div class="flex items-center gap-4 py-2">
+                            <div
+                                class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+                                <img loading="lazy" decoding="async" src="images/pnhs.webp" alt="Paluan National High School"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-gray-800 dark:text-white truncate">Paluan National
+                                    High School</h4>
+                                <p class="text-[0.65rem] text-gray-400 mt-0.5">GAS Track — Senior High School</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-xs font-medium text-gray-600 dark:text-gray-300">2023</span>
+                                <p class="text-[0.55rem] text-gray-400 uppercase tracking-wider mt-0.5">Graduated</p>
+                            </div>
+                        </div>
+
+                        <!-- JHS: Paluan National High School -->
+                        <div class="flex items-center gap-4 py-2">
+                            <div
+                                class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+                                <img loading="lazy" decoding="async" src="images/pnhs.webp" alt="Paluan National High School"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-gray-800 dark:text-white truncate">Paluan National
+                                    High School</h4>
+                                <p class="text-[0.65rem] text-gray-400 mt-0.5">Junior High School</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-xs font-medium text-gray-600 dark:text-gray-300">2021</span>
+                                <p class="text-[0.55rem] text-gray-400 uppercase tracking-wider mt-0.5">Graduated</p>
+                            </div>
+                        </div>
+
+                        <!-- Elementary: Paluan, Lumang bayan elementary school -->
+                        <div class="flex items-center gap-4 py-2">
+                            <div
+                                class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 dark:bg-gray-800">
+                                <img loading="lazy" decoding="async" src="images/Elem.webp" alt="Paluan, Lumang bayan elementary school"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-sm font-medium text-gray-800 dark:text-white truncate">Paluan, Lumang
+                                    Bayan Elementary School</h4>
+                                <p class="text-[0.65rem] text-gray-400 mt-0.5">Elementary Education</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-xs font-medium text-gray-600 dark:text-gray-300">2016</span>
+                                <p class="text-[0.55rem] text-gray-400 uppercase tracking-wider mt-0.5">Graduated</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section id="portfolio" class="py-16 md:py-20 px-6 bg-gray-100/50 dark:bg-gray-900/50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10 scroll-hidden">
+                <span class="text-gray-400 text-xs tracking-[0.3em] uppercase font-medium">Portfolio</span>
+                <h2 class="text-3xl md:text-4xl font-light mt-3 text-gray-800 dark:text-gray-100">Selected <span
+                        class="font-medium">Works</span></h2>
+            </div>
+
+            <!-- RESPONSIVE CARD STACK: 1 column on mobile, 3 columns on medium+ screens -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="projectGrid">
+                <!-- Project Card 1 (Live - Created Entirely by You) -->
+                <div id="project-1" data-title="PULSE Fitness" data-tag="Fitness" data-status-type="live"
+                    data-status-label="Live" data-available="true" data-img="images/project1.webp"
+                    data-description="A fitness web application built as a personal project for creating and managing workout routines. It includes customizable exercises, workout timers, rest periods, and local workout data storage."
+                    data-problem="I wanted to create a simple fitness application where users could organize and follow their workout routines continuously. Structured exercise and rest timers help maintain a consistent workout flow, while customizable rest periods allow users to adjust the routine to their own needs."
+                    data-features="Solo Development, Customizable Workout Routines, Workout & Rest Timers, Exercise Guide Library, LocalStorage Data Persistence"
+                    data-stack="Vue 3, JavaScript, Vite, Tailwind CSS, LocalStorage" data-role="Developer & UI Designer"
+                    data-github="https://github.com/walterdelara" data-live="https://pulselaw.vercel.app/"
+                    data-casestudy=""
+                    class="project-card group relative rounded-lg overflow-hidden block bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg scroll-hidden cursor-pointer">
+
+                    <div
+                        class="relative aspect-[16/10] bg-gray-950 p-1 flex items-center justify-center overflow-hidden">
+
+                        <img loading="lazy" decoding="async" src="images/project1.webp" alt="PULSE Fitness web application"
+                            class="w-full h-full object-contain object-center rounded scale-[1.05] transition-transform duration-500 group-hover:scale-[1.12]">
+
+                        <div
+                            class="absolute top-3 right-3 w-6 h-6 bg-white/90 dark:bg-black/90 rounded-full flex items-center justify-center text-black dark:text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 shadow-md">
+
+                            <i class="lni lni-eye text-[0.6rem]"></i>
+
+                        </div>
+                    </div>
+
+                    <div class="p-3">
+
+                        <span class="text-gray-400 text-[0.5rem] tracking-widest uppercase font-medium">
+                            Fitness
+                        </span>
+
+                        <h3 class="text-gray-800 dark:text-white text-sm font-medium mt-0.5 line-clamp-1">
+                            PULSE Fitness
+                        </h3>
+
+                        <p class="text-gray-400 dark:text-gray-500 text-[0.65rem] mt-1 line-clamp-2 leading-relaxed">
+                            A fitness web application for creating workout routines, managing timers, and keeping
+                            workout data
+                            organized.
+                        </p>
+
+                        <div class="flex flex-wrap gap-1 mt-2">
+
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Vue 3
+                            </span>
+
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                JavaScript
+                            </span>
+
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Vite
+                            </span>
+
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Tailwind CSS
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 (Planned Project) -->
+                <div id="project-2" data-title="Rexel" data-tag="Creative Tools" data-status-type="dev"
+                    data-status-label="In Development" data-available="true" data-img="images/project2.webp"
+                    data-description="A browser-based pixel art and sprite animation workspace for creating, organizing, editing, and preparing game-ready 2D assets."
+                    data-problem="Rexel provides a focused browser-based environment for creating and managing pixel art without requiring a separate desktop application. It combines pixel editing, layer management, custom palettes, animation tools, grid controls, sprite-sheet workflows, and local project storage into a single workspace. The editor is designed to support both individual pixel artwork and structured game asset workflows, from drawing and animation to export and organization."
+                    data-features="Pixel Art Editor, Layers & Selection, Custom Palettes, Pixel & Tile Grids, Animation Timeline, Onion Skinning, Tiled Preview, Sprite Sheet Export, Frame Management, Asset Organization, Project Management, PNG Import & Export, IndexedDB Project Storage"
+                    data-stack="Vue 3, JavaScript, Vite, Tailwind CSS, HTML Canvas, Web Workers, OffscreenCanvas, IndexedDB"
+                    data-role="Frontend Developer & Tool Designer" data-github="" data-live="" data-casestudy=""
+                    class="project-card group relative rounded-lg overflow-hidden block bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg scroll-hidden cursor-pointer">
+                
+                    <div class="relative aspect-[16/10] bg-gray-950 p-1 flex items-center justify-center overflow-hidden">
+                        <img loading="lazy" decoding="async" src="images/project2.webp" alt="Rexel"
+                            class="w-full h-full object-contain object-center rounded scale-[1.05] transition-transform duration-500 group-hover:scale-[1.12]">
+                
+                        <div
+                            class="absolute top-2 right-2 w-6 h-6 bg-white/90 dark:bg-black/90 rounded-full flex items-center justify-center text-black dark:text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="lni lni-eye text-[0.6rem]"></i>
+                        </div>
+                    </div>
+                
+                    <div class="p-3">
+                        <span class="text-gray-400 text-[0.5rem] tracking-widest uppercase font-medium">
+                            Creative Tools
+                        </span>
+                
+                        <h3 class="text-gray-800 dark:text-white text-sm font-medium mt-0.5 line-clamp-1">
+                            Rexel
+                        </h3>
+                
+                        <p class="text-gray-400 dark:text-gray-500 text-[0.65rem] mt-1 line-clamp-2 leading-relaxed">
+                            Browser-based workspace for creating pixel art, sprite animations, and game-ready assets.
+                        </p>
+                
+                        <div class="flex flex-wrap gap-1 mt-2">
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Vue 3
+                            </span>
+                
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Canvas
+                            </span>
+                
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Web Workers
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 (In Development - Thesis Project) -->
+                <div id="project-3" data-title="The Bible: Beyond the Pages" data-tag="Game Development" data-status-type="dev"
+                    data-status-label="In Development" data-available="false" data-img="images/project3.webp"
+                    data-description="A mobile 2D interactive biblical storytelling game designed to present selected Bible stories through illustrated scenes, narration, and interactive activities."
+                    data-problem="Traditional text-based Bible stories can be difficult for some younger audiences to engage with, so this project explores a more interactive way of presenting biblical stories while keeping the content easy to follow."
+                    data-features="Interactive Biblical Stories, Illustrated 2D Scenes, Narrated Storytelling, Story-Based Activities, Chapter Progression"
+                    data-stack="Unity, C#, 2D Game Development" data-role="Game Developer & UI Designer (Thesis Project)" data-github=""
+                    data-live="" data-casestudy=""
+                    class="project-card group relative rounded-lg overflow-hidden block bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg scroll-hidden cursor-pointer">
+                
+                    <div class="relative aspect-[16/10] bg-gray-950 p-1 flex items-center justify-center overflow-hidden">
+                        <img loading="lazy" decoding="async" src="images/project3.webp" alt="The Bible: Beyond the Pages"
+                            class="w-full h-full object-contain object-center rounded scale-[1.05] transition-transform duration-500 group-hover:scale-[1.12]">
+                
+                        <div
+                            class="absolute top-2 right-2 w-6 h-6 bg-white/90 dark:bg-black/90 rounded-full flex items-center justify-center text-black dark:text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="lni lni-eye text-[0.6rem]"></i>
+                        </div>
+                    </div>
+                
+                    <div class="p-3">
+                        <span class="text-gray-400 text-[0.5rem] tracking-widest uppercase font-medium">
+                            Game Development
+                        </span>
+                
+                        <h3 class="text-gray-800 dark:text-white text-sm font-medium mt-0.5 line-clamp-1">
+                            The Bible: Beyond the Pages
+                        </h3>
+                
+                        <p class="text-gray-400 dark:text-gray-500 text-[0.65rem] mt-1 line-clamp-2 leading-relaxed">
+                            A mobile 2D interactive biblical storytelling game developed as a thesis project.
+                        </p>
+                
+                        <div class="flex flex-wrap gap-1 mt-2">
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                Unity
+                            </span>
+                
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                C#
+                            </span>
+                
+                            <span
+                                class="tech-tag px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-[0.5rem] rounded">
+                                2D
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS SECTION ==================== -->
+    <section id="testimonials" class="py-16 md:py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10 scroll-hidden">
+                <span class="text-gray-400 text-xs tracking-[0.3em] uppercase font-medium">Testimonials</span>
+                <h2 class="text-3xl md:text-4xl font-light mt-3 text-gray-800 dark:text-gray-100">Client <span
+                        class="font-medium">Words</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div
+                    class="scroll-hidden bg-white dark:bg-gray-900 rounded-xl p-5 border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-white/20 transition-all hover:-translate-y-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="testimonial-avatar relative w-9 h-9 shrink-0 rounded-full overflow-hidden bg-violet-600 text-white flex items-center justify-center text-xs font-semibold" aria-hidden="true">
+                            <span class="avatar-initials">TR</span>
+                            <!-- Add a photo URL to data-src when available. -->
+                            <img data-src="" alt="" class="absolute inset-0 w-full h-full object-cover" hidden>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium dark:text-white">Trisha Anne Rivera</h4>
+                            <span class="text-[0.55rem] text-gray-500 dark:text-gray-400">Sample testimonial</span>
+                            <p class="text-[0.55rem] text-gray-400 uppercase tracking-widest">Student Client</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">"Walter really helped us a lot with our system. We had the basic idea already, but he helped us turn it into something that
+                    actually worked. He also helped with the features and fixed things whenever we ran into problems. Having his help made
+                    the whole project easier for us and helped us get everything finished."</p>
+                </div>
+                <div
+                    class="scroll-hidden bg-white dark:bg-gray-900 rounded-xl p-5 border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-white/20 transition-all hover:-translate-y-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="testimonial-avatar relative w-9 h-9 shrink-0 rounded-full overflow-hidden bg-teal-700 text-white flex items-center justify-center text-xs font-semibold" aria-hidden="true">
+                            <span class="avatar-initials">MS</span>
+                            <!-- Add a photo URL to data-src when available. -->
+                            <img data-src="" alt="" class="absolute inset-0 w-full h-full object-cover" hidden>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium dark:text-white">Maribel Soriano</h4>
+                            <span class="text-[0.55rem] text-gray-500 dark:text-gray-400">Sample testimonial</span>
+                            <p class="text-[0.55rem] text-gray-400 uppercase tracking-widest">Faculty Client</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">"He did a really good job with my portfolio. I gave him the information and materials I wanted to include, and he was
+                    able to organize everything into a clean and presentable website. I also liked that he paid attention to the small
+                    details and made sure the final result matched what I had in mind. I’m very happy with how it turned out."</p>
+                </div>
+                <div
+                    class="scroll-hidden bg-white dark:bg-gray-900 rounded-xl p-5 border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-white/20 transition-all hover:-translate-y-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img loading="lazy" decoding="async" src="images/c3.webp" class="w-9 h-9 rounded-full object-cover" alt="Client">
+                        <div>
+                            <h4 class="text-sm font-medium dark:text-white">Susenna</h4>
+                            <p class="text-[0.55rem] text-gray-400 uppercase tracking-widest">PULSE Fitness User</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">"I’ve really enjoyed using PULSE Fitness so far. I like how simple it is to create my own workouts and keep track of my
+                    sets and reps. There’s still a lot of room for the website to grow, but I already find the main features really useful.
+                    He did a great job putting the idea together, and I’d definitely recommend him if you’re looking for someone to build
+                    something for you."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 md:py-20 px-6 bg-gray-100/50 dark:bg-gray-900/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 scroll-hidden">
+                <span class="text-gray-400 text-xs tracking-[0.3em] uppercase font-medium">Contact</span>
+                <h2 class="text-3xl md:text-4xl font-light mt-3 text-gray-800 dark:text-gray-100">Let's <span
+                        class="font-medium">Connect</span></h2>
+            </div>
+            <div class="grid md:grid-cols-5 gap-10">
+                <div class="md:col-span-2 scroll-hidden-left">
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-9 h-9 rounded-lg bg-white dark:bg-white/5 flex items-center justify-center flex-shrink-0">
+                                <i class="lni lni-envelope text-gray-600 dark:text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium dark:text-white mb-0.5">Email</h4>
+                                <a href="mailto:walterjakedelara18@gmail.com"
+                                    class="text-xs text-gray-400 hover:text-black dark:hover:text-white transition-colors">Walterjakedelara18@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-9 h-9 rounded-lg bg-white dark:bg-white/5 flex items-center justify-center flex-shrink-0">
+                                <i class="lni lni-map-marker text-gray-600 dark:text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium dark:text-white mb-0.5">Location</h4>
+                                <p class="text-xs text-gray-400">San Pedro Laguna, Philippines</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="flex gap-2">
+                            <a href="https://www.tiktok.com/@sin_8083"
+                                class="w-8 h-8 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 text-sm">
+                                <i class="lni lni-tiktok"></i>
+                            </a>
+                            <a href="https://www.instagram.com/l.a.wltr/"
+                                class="w-8 h-8 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 text-sm">
+                                <i class="lni lni-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/walterjake.delara.54/"
+                                class="w-8 h-8 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 text-sm">
+                                <i class="lni lni-facebook-original"></i>
+                            </a>
+                            <a href="https://github.com/walterdelara"
+                                class="w-8 h-8 rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 text-sm">
+                                <i class="lni lni-github-original"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-3 scroll-hidden-right">
+                    <form id="contactForm" class="space-y-3">
+                        <!-- Web3Forms Access Key -->
+                        <input type="hidden" name="access_key" value="08feb1a6-f56e-4eb2-aff6-e93830c499aa">
+
+                        <!-- 1. Identifies who the email is "From" in your inbox list -->
+                        <input type="hidden" name="from_name" value="L A W Portfolio Website">
+
+                        <!-- 2. Sets a custom subject line so you know immediately where it came from -->
+                        <input type="hidden" name="subject" value=" New Message from L A W Developer Portfolio">
+
+                        <!-- Your existing form fields -->
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input type="text" name="name" required placeholder="Name"
+                                class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg text-sm focus:outline-none focus:border-gray-400 dark:focus:border-white transition-all">
+                            <input type="email" name="email" required placeholder="Email"
+                                class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg text-sm focus:outline-none focus:border-gray-400 dark:focus:border-white transition-all">
+                        </div>
+
+                        <!-- User's choice of subject (Optional: if included, it will be listed in the email body details) -->
+                        <input type="text" name="message_subject" required placeholder="Subject"
+                            class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg text-sm focus:outline-none focus:border-gray-400 dark:focus:border-white transition-all">
+
+                        <textarea name="message" rows="4" required placeholder="Message"
+                            class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg text-sm focus:outline-none focus:border-gray-400 dark:focus:border-white resize-none transition-all"></textarea>
+
+                        <button type="submit"
+                            class="w-full sm:w-auto px-6 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-black rounded-lg font-medium text-sm transition-all hover:opacity-80">
+                            Send Message
+                        </button>
+                    </form>
+                    <div id="formSuccess"
+                        class="hidden mt-3 p-3 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-gray-800 rounded-lg">
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">✓ Message sent successfully!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-6 px-6 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-gray-400">
+                © 2024 <span class="text-gray-600 dark:text-white font-medium">L A W</span>. All rights reserved.
+            </p>
+            <p class="text-xs text-gray-400">Learning by building.</p>
+        </div>
+    </footer>
+
+    <div class="h-20"></div>
+
+    </div>
+
+    <nav id="section-progress" aria-label="Section progress">
+        <a href="#hero" data-progress-section="hero" aria-label="Home" title="Home"><span></span><small aria-hidden="true">Home</small></a>
+        <a href="#about" data-progress-section="about" aria-label="About" title="About"><span></span><small aria-hidden="true">About</small></a>
+        <a href="#portfolio" data-progress-section="portfolio" aria-label="Work" title="Work"><span></span><small aria-hidden="true">Work</small></a>
+        <a href="#testimonials" data-progress-section="testimonials" aria-label="Testimonials" title="Testimonials"><span></span><small aria-hidden="true">Testimonials</small></a>
+        <a href="#contact" data-progress-section="contact" aria-label="Contact" title="Contact"><span></span><small aria-hidden="true">Contact</small></a>
+    </nav>
+
+    <!-- ==================== FLOATING BOTTOM NAV ==================== -->
+    <nav id="floatingNav"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass bg-white/80 dark:bg-gray-900/80 border border-gray-200/50 dark:border-gray-700/50 rounded-2xl px-2 py-1.5 shadow-xl">
+        <div class="flex items-center gap-0.5">
+            <a href="#hero"
+                class="nav-item relative flex items-center justify-center w-9 h-9 rounded-xl text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-all"
+                data-section="hero">
+                <i class="lni lni-home text-sm"></i>
+                <span class="nav-tooltip bg-black text-white text-[0.6rem]">Home</span>
+            </a>
+            <a href="#about"
+                class="nav-item relative flex items-center justify-center w-9 h-9 rounded-xl text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-all"
+                data-section="about">
+                <i class="lni lni-user text-sm"></i>
+                <span class="nav-tooltip bg-black text-white text-[0.6rem]">About</span>
+            </a>
+            <a href="#portfolio"
+                class="nav-item relative flex items-center justify-center w-9 h-9 rounded-xl text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-all"
+                data-section="portfolio">
+                <i class="lni lni-grid-alt text-sm"></i>
+                <span class="nav-tooltip bg-black text-white text-[0.6rem]">Work</span>
+            </a>
+            <a href="#testimonials"
+                class="nav-item relative flex items-center justify-center w-9 h-9 rounded-xl text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-all"
+                data-section="testimonials">
+                <i class="lni lni-quotation text-sm"></i>
+                <span class="nav-tooltip bg-black text-white text-[0.6rem]">Reviews</span>
+            </a>
+            <a href="#contact"
+                class="nav-item relative flex items-center justify-center w-9 h-9 rounded-xl text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-all"
+                data-section="contact">
+                <i class="lni lni-envelope text-sm"></i>
+                <span class="nav-tooltip bg-black text-white text-[0.6rem]">Contact</span>
+            </a>
+            <div class="w-px h-5 bg-gray-200 dark:bg-gray-700 mx-0.5"></div>
+            <button id="themeToggle"
+                class="nav-item relative flex items-center justify-center w-9 h-9 rounded-xl text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-all">
+                <i class="lni lni-night theme-icon-dark text-sm"></i>
+                <i class="lni lni-sun theme-icon-light hidden text-sm"></i>
+                <span class="nav-tooltip bg-black text-white text-[0.6rem]">Theme</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hover & Long-Press Status Tooltip -->
+    <div id="hoverTooltip"
+        class="fixed z-[90] hidden pointer-events-none bg-black/90 dark:bg-white/90 text-white dark:text-black text-[0.65rem] font-medium px-2.5 py-1 rounded-md shadow-lg flex items-center gap-1.5 transition-opacity duration-200">
+        <span id="tooltipIcon"></span>
+        <span id="tooltipText">Project Unavailable</span>
+    </div>
+
+    <!-- ==================== RESPONSIVE FLEXIBLE MODAL WITH MOBILE SCROLL & DESKTOP AUTO-PAGINATION ==================== -->
+    <div id="projectModal"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 glass modal-closed">
+        <!-- Flexible Layout Container for Mobile Scroll & Fixed Desktop Height -->
+        <div id="modalContainer"
+            class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-3xl w-full h-auto max-h-[85vh] md:h-[500px] md:max-h-[90vh] my-auto overflow-y-auto md:overflow-hidden shadow-2xl flex flex-col relative">
+
+            <!-- Close Button -->
+            <button id="closeModalBtn"
+                class="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 rounded-lg bg-black/80 hover:bg-black text-white dark:bg-gray-200 dark:hover:bg-white dark:text-gray-950 flex items-center justify-center transition-colors z-20 border border-white/10 dark:border-black/10">
+                <i class="lni lni-close text-xs"></i>
+            </button>
+
+            <!-- Modal Content Grid -->
+            <div id="modalContentGrid" class="grid grid-cols-1 md:grid-cols-12 md:h-full items-stretch">
+
+                <!-- Left Column: Screenshot & Tech Info -->
+                <div
+                    class="md:col-span-5 bg-gray-100/80 dark:bg-gray-950/80 p-0 border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-800 flex flex-col justify-between md:h-full md:overflow-y-auto">
+                    <div>
+                        <!-- Centered Image Container -->
+                        <div class="p-4 pb-0">
+                            <div
+                                class="relative w-full aspect-[16/10] sm:aspect-[4/3] bg-gray-950 rounded-xl overflow-hidden shadow-sm border border-gray-200/50 dark:border-gray-800 flex items-center justify-center p-1">
+                                <img id="modalImg" src="" alt="Project Screenshot"
+                                    class="w-full h-full object-contain object-center scale-[1.05] sm:scale-[1.08] rounded transition-transform duration-300">
+                                <div
+                                    class="absolute bottom-2.5 left-2.5 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md text-[0.6rem] text-gray-200 flex items-center gap-1.5 border border-white/10">
+                                    <span id="modalStatusIcon"></span>
+                                    <span id="modalStatusLabel" class="font-medium">Status</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Role & Stack Container -->
+                        <div class="p-4 sm:p-5 pt-3 sm:pt-4 space-y-3 sm:space-y-4">
+                            <div>
+                                <h5 class="text-[0.6rem] tracking-widest uppercase font-semibold text-gray-400 mb-1">My
+                                    Role</h5>
+                                <p id="modalRole" class="text-xs font-medium text-gray-800 dark:text-gray-200">Developer
+                                </p>
+                            </div>
+
+                            <div>
+                                <h5 class="text-[0.6rem] tracking-widest uppercase font-semibold text-gray-400 mb-2">
+                                    Tech Stack</h5>
+                                <div id="modalStack" class="flex flex-wrap gap-1.5">
+                                    <!-- Dynamic Tech Badges -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Details & Actions (STRICT NON-PUSH FLEX LAYOUT) -->
+                <div
+                    class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between md:h-full text-left relative overflow-hidden min-h-0">
+
+                    <!-- Content Wrapper -->
+                    <div id="contentWrapper"
+                        class="flex-1 md:overflow-hidden no-scrollbar relative flex flex-col min-h-0">
+                        <div id="modalHeader" class="mb-3 flex-shrink-0">
+                            <span id="modalTag"
+                                class="text-[0.55rem] tracking-widest uppercase font-semibold text-gray-400">CATEGORY</span>
+                            <h3 id="modalTitle"
+                                class="text-xl sm:text-2xl font-light text-gray-900 dark:text-white mt-0.5">Project
+                                Title</h3>
+                        </div>
+
+                        <!-- Dynamic Page Render Target -->
+                        <div id="dynamicPageTarget"
+                            class="flex-1 space-y-4 md:space-y-0 md:overflow-hidden no-scrollbar relative min-h-0">
+                            <!-- Details inserted dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation Controls & Action Buttons (NEVER PUSHED OFF-SCREEN) -->
+                    <div
+                        class="pt-3 mt-3 md:mt-0 border-t border-gray-100 dark:border-gray-800 space-y-3 flex-shrink-0 bg-white dark:bg-gray-900 z-10">
+
+                        <!-- Auto Dots & Arrows Controls (Shown ONLY on desktop when content overflows) -->
+                        <div id="paginationBar" class="hidden items-center justify-end">
+                            <div class="flex items-center gap-2">
+                                <button id="prevStepBtn"
+                                    class="w-6 h-6 rounded-md bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white flex items-center justify-center text-[0.65rem] transition-all font-bold">
+                                    <i class="lni lni-chevron-left"></i>
+                                </button>
+
+                                <div id="dotPagination" class="flex items-center gap-1.5 px-1">
+                                    <!-- Bordered Circle Dots -->
+                                </div>
+
+                                <button id="nextStepBtn"
+                                    class="w-6 h-6 rounded-md bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white flex items-center justify-center text-[0.65rem] transition-all font-bold">
+                                    <i class="lni lni-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <a id="btnGithub" href="#" target="_blank"
+                                class="modal-action-btn flex-1 py-2 px-3 rounded-lg text-xs font-medium text-center flex items-center justify-center gap-1.5">
+                                <i class="lni lni-github-original text-sm"></i> GitHub
+                            </a>
+                            <a id="btnLive" href="#" target="_blank"
+                                class="modal-action-btn flex-1 py-2 px-3 rounded-lg text-xs font-medium text-center flex items-center justify-center gap-1.5">
+                                <i class="lni lni-arrow-top-right text-xs"></i> Live Demo
+                            </a>
+                            <a id="btnCaseStudy" href="#" target="_blank"
+                                class="modal-action-btn flex-1 py-2 px-3 rounded-lg text-xs font-medium text-center flex items-center justify-center gap-1.5">
+                                <i class="lni lni-book text-xs"></i> Case Study
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- REFINED TOAST NOTIFICATION -->
+    <div id="actionToast"
+        class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[110] hidden items-center gap-2.5 px-4 py-2.5 rounded-xl bg-gray-900 text-white dark:bg-white dark:text-gray-900 border border-gray-800 dark:border-gray-200 shadow-2xl backdrop-blur-md text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0">
+        <span id="toastIcon"
+            class="flex items-center justify-center w-5 h-5 rounded-lg text-[0.65rem] shrink-0 bg-emerald-500/20 text-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-600">
+            <i class="lni lni-checkmark"></i>
+        </span>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+    <!-- ==================== SCRIPT ==================== -->
+    <script src="js/main.js"></script>
+    <script src="js/hero-word.js"></script>
+    <script src="js/skills-network.js"></script>
+    <script src="js/testimonials.js"></script>
+</body>
+
+</html>

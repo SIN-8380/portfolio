@@ -1,0 +1,32 @@
+/* Skills Universe: local, theme-aware, on-demand canvas. */
+.sn-panel[hidden]{display:none!important}.sn-panel{margin-top:1rem;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;color:#1f2937;padding:14px;--sn-ink:#111827;--sn-muted:#64748b;--sn-edge:#cbd5e1;--sn-node:#64748b;--sn-halo:#e5e7eb;--sn-bg:#f9fafb}.dark .sn-panel{background:#030712;border-color:#374151;color:#e5e7eb;--sn-ink:#e5e7eb;--sn-muted:#9ca3af;--sn-edge:#475569;--sn-node:#94a3b8;--sn-halo:#1f2937;--sn-bg:#030712}.sn-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}.sn-toolbar strong{display:block;font-size:15px;font-weight:500}.sn-toolbar small{font-size:10px;color:var(--sn-muted)}.sn-panel button{border:1px solid var(--sn-edge);border-radius:6px;padding:7px 10px;font-size:11px;background:transparent;color:inherit;cursor:pointer}.sn-panel button:focus-visible,#snCanvas:focus-visible{outline:2px solid var(--sn-ink);outline-offset:3px}#snCanvas{display:block;width:100%;height:clamp(290px,45vw,390px);touch-action:none;cursor:grab}#snCanvas:active{cursor:grabbing}.sn-controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.sn-controls button{min-width:34px;min-height:34px;font-size:16px;padding:4px}#snHint{font-size:11px;color:var(--sn-muted);text-align:center;margin:10px 0;min-height:2em}#snList{display:block;margin:auto}#skillGrid.sn-collapsed{display:none!important}
+
+.sn-panel{position:relative;padding:0;overflow:hidden}
+#skillNetwork{position:relative}#snCanvas{height:clamp(320px,46vw,440px);position:relative;z-index:1}#skillNetwork .sn-node-access{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#skillNetwork .sn-node-access:focus-within{width:auto;height:auto;clip-path:none;left:8px;top:8px;z-index:5;background:var(--sn-bg);padding:8px}#skillNetwork #skillDetailsDrawer{position:absolute;left:12px;top:12px;bottom:auto;margin:0;width:min(240px,42%);max-height:calc(100% - 24px);overflow:auto;z-index:4;background:rgba(255,255,255,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(229,231,235,.5);box-shadow:0 10px 24px #0002} .dark #skillNetwork #skillDetailsDrawer{background:rgba(17,24,39,.8);border-color:rgba(55,65,81,.5)}#skillNetwork #drawerFeatures{grid-template-columns:1fr}#skillNetwork #closeSkillDrawer{z-index:5} @media(max-width:1023px){#skillNetwork #skillDetailsDrawer{position:relative;left:auto;top:auto;width:auto;max-height:none;margin:0 10px 10px}}
+
+/* Interaction is opt-in; ordinary scrolling and browser pinch zoom remain available. */
+#snCanvas{touch-action:pan-y pinch-zoom;cursor:default}#snCanvas:active{cursor:default}.sn-panel.sn-active #snCanvas{touch-action:none;cursor:grab}.sn-panel.sn-active #snCanvas:active{cursor:grabbing}.sn-panel.sn-active{border-color:var(--sn-muted)}
+#snHint{display:block;margin:0 auto 8px;border:0;padding:5px 10px;min-height:0;font-size:11px;color:var(--sn-muted);background:transparent;position:relative;z-index:2}#snHint:hover{color:var(--sn-ink)}
+.sn-view-toggle{display:flex;gap:2px;padding:3px;border:1px solid #e5e7eb;border-radius:8px;position:relative;z-index:2}.sn-view-toggle[hidden]{display:none}.dark .sn-view-toggle{border-color:#374151}.sn-view-toggle button{font-size:10px;padding:5px 9px;border-radius:5px;color:#6b7280}.dark .sn-view-toggle button{color:#9ca3af}.sn-view-toggle button[aria-pressed=true]{background:#111827;color:#f9fafb}.dark .sn-view-toggle button[aria-pressed=true]{background:#e5e7eb;color:#111827}.sn-view-toggle button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.sn-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Transparent, monochrome network without decorative backgrounds. */
+#skillNetwork{background:transparent;--sn-ink:#111827;--sn-muted:#6b7280;--sn-edge:#9ca3af;--sn-node:#6b7280;--sn-bg:#f9fafb;border-color:#e5e7eb}
+.dark #skillNetwork{background:transparent;--sn-ink:#e5e7eb;--sn-muted:#9ca3af;--sn-edge:#6b7280;--sn-node:#9ca3af;--sn-bg:#030712;border-color:#374151}
+#skillNetwork.sn-active{border-color:var(--sn-muted)}
+/* Translucent glass surface, with a solid-enough fallback on older browsers. */
+#skillNetwork #skillDetailsDrawer{
+  background:rgba(249,250,251,.88);border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 8px 26px #17243a26,inset 0 1px 0 #ffffffa6;
+  transition:opacity 220ms ease,transform 280ms cubic-bezier(.22,.61,.36,1);
+  transform-origin:left center;
+}
+.dark #skillNetwork #skillDetailsDrawer{background:rgba(17,24,39,.88);border-color:rgba(155,181,215,.23);box-shadow:0 8px 26px #0005,inset 0 1px 0 #ffffff12}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+  #skillNetwork #skillDetailsDrawer{background:rgba(249,250,251,.66);backdrop-filter:blur(14px) saturate(135%);-webkit-backdrop-filter:blur(14px) saturate(135%)}
+  .dark #skillNetwork #skillDetailsDrawer{background:rgba(17,24,39,.65)}
+}
+#skillNetwork #skillDetailsDrawer.opacity-0{transform:translate3d(-9px,0,0) scale(.97)}
+#skillNetwork #skillDetailsDrawer:not(.opacity-0){transform:translate3d(0,0,0) scale(1)}
+#skillNetwork #closeSkillDrawer{background:transparent;border:0;padding:5px;line-height:1}
+@media(max-width:1023px){#skillNetwork #skillDetailsDrawer.opacity-0{transform:translate3d(0,8px,0) scale(.98)} #skillNetwork #skillDetailsDrawer{transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){#skillNetwork #skillDetailsDrawer{transition:none!important;transform:none!important}}
